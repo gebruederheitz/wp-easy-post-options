@@ -38,9 +38,11 @@ class NonceField extends Singleton
     public function validate(array $requestData): bool
     {
         if (!$this->isValidated) {
+            $nonce = $requestData[self::NONCE_NAME] ?? null;
+
             if (
-                !isset($requestData[self::NONCE_NAME]) ||
-                !wp_verify_nonce($_POST[self::NONCE_NAME], self::NONCE_ACTION)
+                !is_string($nonce) ||
+                !wp_verify_nonce($nonce, self::NONCE_ACTION)
             ) {
                 $this->isValidated = true;
                 return false;

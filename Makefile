@@ -6,6 +6,10 @@ lint:
 		&& npm run lint
 	@composer lint
 
+# Run the PHPUnit test suite
+test:
+	@composer test
+
 # Make prettier process and fix all files in src/
 prettier:
 	@cd util/ \

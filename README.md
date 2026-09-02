@@ -258,7 +258,7 @@ no effect on the public API of either project.
 
 ### Dependencies
 
- - PHP >= 7.3
+ - PHP >= 8.0
  - [Composer 2.x](https://getcomposer.org)
  - [NVM](https://github.com/nvm-sh/nvm) and nodeJS LTS (v16.x)
  - Nice to have: GNU Make (or drop-in alternative)

@@ -47,6 +47,9 @@ abstract class AbstractMetabox implements Metabox
         return static::$postTypes;
     }
 
+    /**
+     * @return non-empty-string
+     */
     public function getRenderHook(): string
     {
         return PageOrPostOptions::HOOK_ACTION_RENDER_FIELDS . $this->getKey();

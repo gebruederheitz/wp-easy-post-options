@@ -37,25 +37,25 @@ class PageOrPostOptions
     }
 
     /**
-     * @param WP_Post $post
+     * @param mixed $post
      */
-    public static function onSavePost(int $postId, $post): ?int
+    public static function onSavePost(int $postId, $post): void
     {
         if (!(is_object($post) && is_a($post, WP_Post::class))) {
-            return null;
+            return;
         }
 
         if (!NonceField::getInstance()->validate($_POST)) {
-            return $postId;
+            return;
         }
 
         $postType = get_post_type_object($post->post_type);
         if (!$postType) {
-            return $postId;
+            return;
         }
 
         if (!current_user_can($postType->cap->edit_post, $postId)) {
-            return $postId;
+            return;
         }
 
         /** @var array<PageOrPostOption> $options */
@@ -68,7 +68,5 @@ class PageOrPostOptions
                 $option->onChange($postId, $_POST);
             }
         }
-
-        return null;
     }
 }
